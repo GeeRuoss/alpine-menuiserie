@@ -134,6 +134,11 @@ html:has(dialog[open]) { overflow: hidden }
   .directory a.partial:not(:focus-within) { opacity: 0; pointer-events: none }
   .directory::-webkit-scrollbar { display: none }
 }
+@media (max-width: 599px), (max-height: 500px) and (max-width: 1000px) and (pointer: coarse) {
+  body:not(.subpage)::before { content: none }
+  body:not(.subpage) > .mast { top: auto }
+  .index-strip { padding-top: 0 }
+}
 .sequence { display: grid; gap: clamp(4.6rem, 9vw, 12rem); min-width: 0 }
 .project { scroll-margin-top: max(8svh, 49svh - 15vw - 1.6rem); align-self: start }
 .view { display: block; position: relative; cursor: zoom-in }
