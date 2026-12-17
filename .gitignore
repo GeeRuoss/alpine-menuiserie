@@ -1,0 +1,15 @@
+*
+!.gitignore
+!.nojekyll
+!*.html
+!conditions/
+!confidentialite/
+!assets/
+!assets/*.woff2
+!assets/*.svg
+!assets/*.png
+!assets/site.css
+!assets/site.js
+!images/
+!images/*.webp
+!images/*.jpg
