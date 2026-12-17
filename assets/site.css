@@ -9,6 +9,8 @@
   --ink: #191c18;
   --muted: #666960;
   --line: #d5d7ca;
+  --ribbon: clamp(7px, 1.1vw, 22px);
+  --cut: polygon(0 var(--ribbon), 23% 0, 61% var(--ribbon), 89% calc(.42 * var(--ribbon)), 100% var(--ribbon), 100% 100%, 0 100%);
   --margin: clamp(1.1rem, 3.65vw, 5.5rem);
   --space: clamp(5rem, 10vw, 13rem);
   --title: clamp(2.65rem, 4.7vw, 5.9rem);
@@ -23,9 +25,17 @@ img, svg { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 button, summary { color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; background: none; border: 0 }
 button { min-width: 44px; min-height: 44px; display: grid; place-content: center }
-a, button, summary { -webkit-tap-highlight-color: transparent }
-:focus-visible { outline: 2px solid var(--fir); outline-offset: 4px }
-h1,h2,.directory,.project__name,#menu nav,.album__header,.team ul,.services summary {
+a, button, summary, .project, dialog { -webkit-tap-highlight-color: transparent }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 4px }
+html.pointer :is(a,button,summary,dialog):focus,
+:focus:not(:focus-visible) { outline-color: transparent }
+html:not(.pointer) a:not(.signature,.letter,.view):not(.cover__title a):focus-visible, html:not(.pointer) summary:focus-visible {
+  outline-color: transparent;
+  text-decoration: underline; text-underline-offset: .15em;
+}
+button:focus-visible, .cover__title a:focus-visible { border-radius: 50% }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+h1,h2,.directory,#menu nav,.album__header,.team ul,.services summary {
   color: var(--fir); font: 400 var(--title)/1.13 Alpine, "Helvetica Neue", Helvetica, sans-serif; letter-spacing: 0; text-wrap: balance;
 }
 address { font-style: normal }
@@ -35,11 +45,18 @@ address { font-style: normal }
 .grid { display: grid; gap: 2.2rem; grid-template-columns: minmax(0,1fr) }
 .section { padding-block: var(--space) }
 .white { background: white }
-.mast,.cover__title,.album__header,.controls,.services summary,.footer,figcaption {
+.mast,.cover__title,.album__header,.controls,.services summary,.ribbon .frame {
   display: flex; align-items: center; justify-content: space-between;
 }
 .mast { padding-block: clamp(1.5rem, 3.7svh, 3.6rem) }
 .signature { width: clamp(9.5rem, 40vw, 13rem) }
+/* The broken edge echoes the strip on the business cards. */
+body:not(.subpage)::before {
+  content: ""; position: absolute; inset: 0 0 auto; pointer-events: none;
+  height: calc(1.1 * var(--ribbon)); background: var(--fir);
+  clip-path: polygon(0 0,100% 0,100% 55%,89% 79%,61% 55%,23% 100%,0 55%);
+}
+body:not(.subpage) > .mast { position: relative; top: calc(.35 * var(--ribbon)) }
 .letter { width: clamp(4rem, 6.5vw, 8rem) }
 .burger { color: var(--fir); justify-content: end }
 .burger svg { width: clamp(2.25rem, 3.55vw, 4.25rem) }
@@ -49,10 +66,24 @@ dialog {
 }
 dialog::backdrop { background: var(--paper) }
 html:has(dialog[open]) { overflow: hidden }
-#menu .frame { display: flex; flex-direction: column; min-height: 100dvh }
-#menu nav { font-size: clamp(2.45rem, min(12vw,9vh), 7rem); margin-block: auto; padding: 6vh 0 12vh }
-#menu nav a { display: block; width: fit-content; padding-block: .085em; transition: color var(--ease) }
-#menu nav a:hover, .contact a:hover, .footer div a:hover, .subpage a:hover { color: var(--muted) }
+#menu {
+  inset: 0 0 0 auto; background: var(--paper); margin: 0 0 0 auto;
+  width: min(100%,max(32rem,44vw)); height: 100dvh;
+}
+#menu[open] { display: flex; flex-direction: column }
+#menu::backdrop { background: rgb(1 30 3 / .23) }
+#menu > .frame { flex: 1; display: flex; flex-direction: column }
+#menu .mast { justify-content: flex-end }
+#menu nav { font-size: clamp(2.1rem,min(11vw,7.5svh),6.2rem); margin-block: auto; padding-block: 2rem 10svh }
+#menu nav a { display: block; width: fit-content; padding-block: .105em; transition: color var(--ease); min-height: 44px }
+#menu nav a:hover, .contact a:hover, .subpage a:hover { color: var(--muted) }
+.ribbon { background: var(--fir); clip-path: var(--cut); color: var(--paper); padding-top: var(--ribbon) }
+.ribbon .frame { padding-block: clamp(1.1rem,2.3vw,2.8rem) max(clamp(1.4rem,2.3vw,2.8rem),env(safe-area-inset-bottom)); gap: 1rem }
+.ribbon .letter { width: clamp(3.6rem,5.6vw,6.5rem); flex: none; filter: brightness(0) invert(.97) }
+.ribbon a { display: flex; align-items: center; min-height: 44px }
+.ribbon a:hover { text-decoration: underline; text-underline-offset: .15em }
+#menu .ribbon { flex: none; --ribbon: clamp(.5rem,1vw,1rem); font-size: clamp(1rem,4.4vw,1.25rem) }
+#menu .letter { width: clamp(3.2rem,5vw,5.4rem) }
 .cover__portrait { display: none }
 .cover__image,.cover__detail,.cover__portrait,.interior { width: 100%; object-fit: contain; object-position: center }
 .cover__title { padding-block: clamp(1.5rem,4.3svh,3.25rem); gap: .6rem }
@@ -61,23 +92,51 @@ html:has(dialog[open]) { overflow: hidden }
 .cover__title svg { width: clamp(1.85rem, 3.1vw, 4rem) }
 .work { margin-block: var(--space); scroll-margin-top: 6svh }
 .directory,.panorama { display: none }
-.sequence { display: grid; gap: clamp(3.5rem, 9vw, 12rem); min-width: 0 }
+.sequence { display: grid; gap: clamp(4.6rem, 9vw, 12rem); min-width: 0 }
 .project { scroll-margin-top: max(8svh, 49svh - 15vw - 1.6rem); align-self: start }
-.project:focus-visible { outline: 2px solid var(--fir) }
-.view { display: block; cursor: zoom-in }
+.view { display: block; position: relative; cursor: zoom-in }
 .project__photo { width: 100%; object-fit: contain; object-position: center }
-.project__name { display: block; font-size: clamp(1.85rem,5.5vw,2.5rem) }
-figcaption h3 { font: inherit }
-figcaption { margin-top: .75rem; gap: .75rem }
-.project__caption { display: none }
-.more { margin-right: -.6rem; color: var(--fir) }
+.more {
+  --disc: clamp(2.5rem,3.1vw,3.35rem);
+  position: absolute; bottom: calc(-.5 * var(--disc) - .25rem); right: clamp(.5rem,1.15vw,1.3rem);
+  display: flex; align-items: center; background: var(--paper); color: var(--fir);
+  padding: .25rem; border-radius: 99rem; font-size: 1rem; cursor: pointer;
+}
+.more > span:first-child {
+  display: flex; align-items: center; white-space: nowrap; padding: 0 .7rem 0 1rem;
+}
+.star {
+  width: var(--disc); aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 50%; background: var(--fir);
+}
+.star::before {
+  content: ""; width: 57%; height: 57%; background: url("etoile.svg") center / contain no-repeat;
+  filter: brightness(0) invert(.97); transition: none;
+}
+.view:focus-visible { outline-color: transparent }
+html:not(.pointer) .view:focus-visible .more { box-shadow: 0 0 0 3px var(--fir),0 0 0 5px var(--paper) }
+@media (hover: hover) and (pointer: fine) {
+  .more > span:first-child {
+    position: absolute; right: 50%; height: 100%; padding-right: calc(.5 * var(--disc) + .8rem);
+    border-radius: 99rem 0 0 99rem; background: var(--paper);
+    opacity: 0; pointer-events: none;
+  }
+  .star { position: relative }
+  .view:hover .more > span:first-child, .view:focus-visible .more > span:first-child { opacity: 1; pointer-events: auto }
+  .view:hover .star::before { transform: rotate(22deg) }
+}
+@media (forced-colors: active) {
+  html:not(.pointer) :focus-visible { outline: 2px solid Highlight }
+}
 .album[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; padding: .5rem var(--margin); height: 100dvh }
+@media (max-width: 599px) {
+  .slides { margin-inline: calc(-1 * var(--margin)) }
+}
 .album__header { font-size: clamp(1.7rem, 3vw, 3.2rem); padding-block: .5rem }
 .close { margin-right: -.45rem }
 .slides { display: grid; place-content: stretch; touch-action: pan-y pinch-zoom }
 .slide { position: relative }
 .slide img { position: absolute; width: 100%; height: 100%; inset: 0; object-fit: contain; object-position: center }
-.album__foot p { text-align: center; padding-top: 1.1em; text-wrap: balance }
 .controls { padding-block: .75rem max(.75rem,env(safe-area-inset-bottom)); gap: 1.5rem; justify-content: center; font-variant-numeric: tabular-nums }
 .controls span { min-width: 3em; text-align: center }
 .services details { border-block-start: 1px solid var(--line) }
@@ -94,17 +153,19 @@ details[open] .toggle::after { display: none }
 .contact address div { font-size: clamp(1.2rem,5.35vw,2rem); letter-spacing: -.04em; line-height: 1.35 }
 .contact a { display: block; width: fit-content; min-height: 44px }
 .contact p { margin-top: 2.2em }
-.footer { padding-block: 1.6rem 2.5rem; gap: 1rem }
-.footer div { display: flex; flex-wrap: wrap; gap: 0 2rem; font-size: 1rem; justify-content: flex-end }
-.footer div a { display: flex; align-items: center; min-height: 44px }
+.footer > div { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem,3vw,2.5rem); font-size: 1rem }
+.subpage .footer { padding-block: 1.6rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
+.subpage .footer a { display: flex; align-items: center; min-height: 44px }
 .subpage main { padding-top: clamp(3rem,7vw,9rem) }
 .subpage h1 { font-size: clamp(1.85rem,7vw,4.2rem); overflow-wrap: anywhere }
 .subpage h2 { font-size: clamp(1.6rem,2.6vw,3rem); margin-bottom: .65em }
 .subpage main a { text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere }
 .subpage section { margin-bottom: 2.5em; max-width: 55ch }
+@media (min-width: 850px) {
+  #menu nav { font-size: min(clamp(2.6rem,4.55vw,6.4rem),max(2.5rem,8.5svh)) }
+}
 @media (min-width: 600px) and (max-width: 849px) {
   .cover__detail, .project:nth-child(even) { width: 78%; margin-left: auto }
-  .project__caption { display: inline-block; margin-top: .35rem }
 }
 @media (min-width: 850px) {
   .signature { width: clamp(11rem,min(16vw,25svh),17rem) }
@@ -124,9 +185,6 @@ details[open] .toggle::after { display: none }
   .directory [aria-current]::after { opacity: 1 }
   .project:nth-child(3n+2) { width: 77%; justify-self: end }
   .project:nth-child(3n) { width: 91% }
-  .project__name { display: none }
-  .project__caption { display: block }
-  figcaption { margin-top: .45rem }
   .services summary { font-size: clamp(1.75rem,2.85vw,3.75rem) }
   .panorama { display: block; padding-bottom: var(--space) }
   .interior { aspect-ratio: auto }
@@ -146,7 +204,6 @@ details[open] .toggle::after { display: none }
   .work h2 { font-size: 2.3rem }
 }
 @media (max-height: 560px) {
-  .album__foot p { display: none }
   .album__header,.controls { padding-block: 0 }
 }
 @media (max-height: 365px) {
@@ -154,10 +211,15 @@ details[open] .toggle::after { display: none }
   .album__header,.controls { padding-block: 0 }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .star::before { transition: transform .36s ease-out }
+  .more > span:first-child { transition: opacity var(--ease) }
+  #menu[open] { animation: enter .25s ease-out }
+  @keyframes enter { from { opacity: .25; transform: translateX(1.3rem) } }
   .waiting { opacity: .35; transform: translateY(7px) }
   .arrived { transition: opacity .65s ease-out, transform .65s ease-out }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }
-  *,*::before,*::after { transition: none }
+  :root { --ease: 0s }
+  .view:hover .star::before { transform: none }
 }

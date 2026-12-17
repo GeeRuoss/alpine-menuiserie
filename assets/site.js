@@ -1,10 +1,18 @@
 'use strict';
 
+// Keep keyboard focus visible when a dialog restores its opener.
+const page = document.documentElement;
+document.addEventListener('pointerdown', () => page.classList.add('pointer'), true);
+document.addEventListener('keydown', () => page.classList.remove('pointer'), true);
+
 const menu = document.querySelector('#menu');
 const trigger = document.querySelector('.burger');
 trigger.addEventListener('click', () => {
   menu.showModal();
   trigger.setAttribute('aria-expanded', 'true');
+});
+menu.addEventListener('click', event => {
+  if (event.target === menu && event.clientX < menu.getBoundingClientRect().left) menu.close();
 });
 menu.addEventListener('close', () => trigger.setAttribute('aria-expanded', 'false'));
 menu.querySelectorAll('a, .close').forEach(item => {
@@ -50,7 +58,6 @@ for (const project of projects) {
   const album = project.querySelector('.album');
   const slides = [...album.querySelectorAll('.slide')];
   const count = album.querySelector('.controls span');
-  const caption = album.querySelector('.album__foot p');
   let current = 0;
   function show(index) {
     slides[current].hidden = true;
@@ -59,20 +66,17 @@ for (const project of projects) {
     const img = slide.querySelector('img');
     img.loading = 'eager';
     slide.hidden = false;
-    caption.textContent = slide.dataset.caption;
     count.textContent = (current + 1) + ' / ' + slides.length;
   }
-  for (const button of project.querySelectorAll('.view,.more')) {
-    button.addEventListener('click', e => {
-      if (e.ctrlKey || e.metaKey || e.shiftKey || !album.showModal) return;
-      e.preventDefault();
-      // Reuse the visible cover while the larger file loads.
-      const first = slides[0].querySelector('img');
-      first.style.background = 'center / contain no-repeat url("' + project.querySelector('.project__photo').currentSrc + '")';
-      show(0);
-      album.showModal();
-    });
-  }
+  project.querySelector('.view').addEventListener('click', e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey || !album.showModal) return;
+    e.preventDefault();
+    // Reuse the visible cover while the larger file loads.
+    const first = slides[0].querySelector('img');
+    first.style.background = 'center / contain no-repeat url("' + project.querySelector('.project__photo').currentSrc + '")';
+    show(0);
+    album.showModal();
+  });
   album.querySelector('.close').addEventListener('click', () => album.close());
   album.querySelector('.prev').addEventListener('click', () => show(current - 1));
   album.querySelector('.next').addEventListener('click', () => show(current + 1));
@@ -93,8 +97,54 @@ for (const project of projects) {
   }, {passive:true});
 }
 
+// Smooth the wheel only. Touch, keyboard, zoom and dialog scrolling stay native.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let frame = 0;
+let target = 0;
+let position = 0;
+let previous = 0;
+
+function stopWheel() {
+  cancelAnimationFrame(frame);
+  frame = 0;
+}
+
+function advance(time) {
+  const elapsed = Math.max(1, Math.min(64, time - previous));
+  previous = time;
+  position += (target - position) * (1 - Math.exp(-elapsed / 94));
+  if (Math.abs(target - position) < .6) position = target;
+  window.scrollTo({top: position, behavior: 'instant'});
+  frame = position === target ? 0 : requestAnimationFrame(advance);
+}
+
+function wheel(event) {
+  if (reduced.matches || event.defaultPrevented || !event.cancelable ||
+      event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY) || document.querySelector('dialog[open]')) return;
+
+  const unit = event.deltaMode === 1 ? 18 : event.deltaMode === 2 ? innerHeight : 1;
+  const delta = event.deltaY * unit;
+  const end = Math.max(0, page.scrollHeight - page.clientHeight);
+  if (!frame) {
+    position = target = window.scrollY;
+    previous = performance.now() - 12;
+  }
+  if (delta * (target - position) < 0) target = position;
+  target = Math.min(end, Math.max(0, target + delta));
+  if (!frame && target === position) return;
+  event.preventDefault();
+  if (!frame) frame = requestAnimationFrame(advance);
+}
+
+window.addEventListener('wheel', wheel, {passive:false});
+for (const type of ['pointerdown', 'keydown', 'touchstart', 'resize', 'hashchange', 'pagehide']) {
+  window.addEventListener(type, stopWheel, {capture:true, passive:true});
+}
+reduced.addEventListener('change', stopWheel);
+
 // A photo appears once, without changing its scale or delaying navigation.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if ('IntersectionObserver' in window && !reduced.matches) {
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
