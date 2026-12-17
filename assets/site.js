@@ -19,14 +19,55 @@ menu.querySelectorAll('a, .close').forEach(item => {
   item.addEventListener('click', () => menu.close());
 });
 
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const directory = document.querySelector('.directory');
+const compact = matchMedia('(max-width: 849px)');
+const work = document.querySelector('.work');
 const projects = Array.from(document.querySelectorAll('.project'));
 const links = Array.from(document.querySelectorAll('.directory a'));
 let active = 0;
 let scheduled = false;
 
+// Only complete labels are shown in the horizontal index on small screens.
+if ('IntersectionObserver' in window) {
+  const edge = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      entry.target.classList.toggle('partial', entry.intersectionRatio < .99);
+    }
+  }, {root: directory, rootMargin: '0px -12px', threshold: .99});
+  links.forEach(link => edge.observe(link));
+}
+
+function positionIndex() {
+  if (!compact.matches) return;
+  const item = links[active];
+  directory.scrollTo({
+    left: item.offsetLeft + (item.offsetWidth - directory.clientWidth) / 2,
+    behavior: reduced.matches ? 'instant' : 'smooth'
+  });
+}
+
+// Preview a name under the pointer. Scrolling restores the project in view.
+function clearPreview() {
+  directory.querySelector('[data-preview]')?.removeAttribute('data-preview');
+}
+directory.addEventListener('pointermove', event => {
+  if (compact.matches || event.pointerType === 'touch') return;
+  const item = event.target.closest('a');
+  if (item?.hasAttribute('data-preview')) return;
+  clearPreview();
+  if (item) item.setAttribute('data-preview', '');
+});
+directory.addEventListener('pointerleave', clearPreview);
+directory.addEventListener('click', clearPreview);
+directory.addEventListener('keydown', clearPreview);
+
 function highlight() {
   scheduled = false;
-  const position = innerHeight * .49;
+  clearPreview();
+  // On tall screens the second picture can already reach the centre on entry.
+  const entering = work.getBoundingClientRect().top >= innerHeight * .05;
+  const position = entering ? 0 : innerHeight * .49 + (compact.matches ? directory.parentElement.offsetHeight / 2 : 0);
   let closest = Infinity;
   let selected = 0;
   for (const [index, project] of projects.entries()) {
@@ -41,18 +82,19 @@ function highlight() {
     links[active].removeAttribute('aria-current');
     active = selected;
     links[active].setAttribute('aria-current', 'location');
+    positionIndex();
   }
 }
 
 function update() {
-  if (scheduled || innerWidth < 850) return;
+  if (scheduled) return;
   scheduled = true;
   requestAnimationFrame(highlight);
 }
 window.addEventListener('scroll', update, {passive: true});
-window.addEventListener('resize', update);
+window.addEventListener('resize', () => { update(); positionIndex(); });
 window.addEventListener('pageshow', update);
-document.fonts.ready.then(update);
+document.fonts.ready.then(() => { update(); positionIndex(); });
 
 for (const project of projects) {
   const album = project.querySelector('.album');
@@ -98,7 +140,6 @@ for (const project of projects) {
 }
 
 // Smooth the wheel only. Touch, keyboard, zoom and dialog scrolling stay native.
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let frame = 0;
 let target = 0;
 let position = 0;

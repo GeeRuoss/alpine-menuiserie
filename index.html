@@ -9,7 +9,7 @@
   <link rel="canonical" href="https://geeruoss.github.io/alpine-menuiserie/">
   <meta name="theme-color" content="#f5f4ef">
   <link rel="preload" href="./assets/alpine-angulaire.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./assets/site.css?v=2">
+  <link rel="stylesheet" href="./assets/site.css?v=3">
   <link rel="icon" href="./assets/icone.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -52,6 +52,7 @@
     "addressRegion": "VS",
     "addressCountry": "CH"
   },
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Chemin%20des%20Praz%209%2C%201947%20Verseg%C3%A8res%2C%20Suisse",
   "areaServed": [
     "Verbier",
     "Val de Bagnes"
@@ -91,7 +92,7 @@
     ]
   }
 }</script>
-  <script defer src="./assets/site.js?v=2"></script>
+  <script defer src="./assets/site.js?v=3"></script>
   <noscript><style>.burger,.more,.directory {display:none}.simple-nav {display:flex;flex-wrap:wrap;gap:1em;padding-block:1em}</style></noscript>
 </head>
 <body id="accueil">
@@ -131,14 +132,16 @@
   <section id="realisations" class="frame grid work" aria-labelledby="projets">
     <div class="sidebar">
       <h2 id="projets">Réalisations</h2>
-      <nav class="directory" aria-label="Index des réalisations">
-        <a href="#dressing" aria-current="location">Dressing</a>
-        <a href="#sauna">Sauna</a>
-        <a href="#cuisine">Cuisine</a>
-        <a href="#portes">Portes</a>
-        <a href="#chambre">Chambre</a>
-        <a href="#salle-de-bains">Salle de bains</a>
-      </nav>
+      <div class="index-strip">
+        <nav class="directory" aria-label="Index des réalisations">
+          <a href="#dressing" aria-current="location"><span>Dressing</span></a>
+          <a href="#sauna"><span>Sauna</span></a>
+          <a href="#cuisine"><span>Cuisine</span></a>
+          <a href="#portes"><span>Portes</span></a>
+          <a href="#chambre"><span>Chambre</span></a>
+          <a href="#salle-de-bains"><span>Salle de bains</span></a>
+        </nav>
+      </div>
     </div>
     <div class="sequence">
       <figure id="dressing" class="project">
@@ -231,7 +234,7 @@
           <div class="album__header"><span>Chambre</span><button type="button" class="close" aria-label="Fermer les photos" autofocus><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 10l28 28M10 38l28-28"/></svg></button></div>
           <div class="slides">
           <div class="slide"><img class="" src="images/chambre-tete-de-lit-1440.webp" srcset="images/chambre-tete-de-lit-640.webp 640w, images/chambre-tete-de-lit-960.webp 960w, images/chambre-tete-de-lit-1440.webp 1440w, images/chambre-tete-de-lit-2048.webp 2048w" sizes="(min-width: 1300px) 80vw, 98vw" alt="Tête de lit en bois avec bandeau de lumière sous les placards intégrés de la chambre." width="5763" height="3842" loading="lazy" decoding="async"></div>
-          <div class="slide" hidden><img class="" src="images/lits-superposes-1920.webp" srcset="images/lits-superposes-960.webp 960w, images/lits-superposes-1920.webp 1920w" sizes="(min-width: 1300px) 80vw, 98vw" alt="Lits superposés en bois avec échelle intégrée, éclairage sous le lit haut et tiroirs au sol." width="5876" height="3917" loading="lazy" decoding="async"></div>
+          <div class="slide" hidden><img class="" src="images/lits-superposes-1920.webp" srcset="images/lits-superposes-960.webp 960w, images/lits-superposes-1920.webp 1920w" sizes="(min-width: 1300px) 80vw, 98vw" alt="Lits superposés en bois avec échelle intégrée et éclairage sous le lit du haut. Un sommier à lattes se glisse sous le lit du bas." width="5876" height="3917" loading="lazy" decoding="async"></div>
           <div class="slide" hidden><img class="" src="images/chambre-encadrement-bois-1440.webp" srcset="images/chambre-encadrement-bois-480.webp 480w, images/chambre-encadrement-bois-720.webp 720w, images/chambre-encadrement-bois-960.webp 960w, images/chambre-encadrement-bois-1440.webp 1440w, images/chambre-encadrement-bois-1920.webp 1920w" sizes="(min-width: 1300px) 80vw, 98vw" alt="Encadrement de porte en bois clair ouvrant sur la chambre et ses rangements." width="3906" height="5859" loading="lazy" decoding="async"></div>
           </div>
           <div class="controls">
@@ -266,10 +269,27 @@
     <div class="frame grid section">
       <h2>Services</h2>
       <div class="services">
-        <details><summary>Agencement intérieur<span class="toggle" aria-hidden="true"></span></summary><p>Nous adaptons les armoires à la pente du toit et les dressings à la hauteur de la pièce. Dans un sauna, nous dessinons les bancs autour du poêle.</p></details>
-        <details><summary>Cuisines sur mesure<span class="toggle" aria-hidden="true"></span></summary><p>Une grande table pour les repas du dimanche, un plan de travail près de la fenêtre. Nous dessinons votre cuisine à partir de vos habitudes.</p></details>
-        <details><summary>Mobilier et design<span class="toggle" aria-hidden="true"></span></summary><p>Pour un meuble sous vasque ou une tête de lit, nous dessinons chaque détail avec vous, de la prise en main d’un tiroir à la place de la lumière.</p></details>
-        <details><summary>Portes et rénovation<span class="toggle" aria-hidden="true"></span></summary><p>Dans les chalets et appartements de Verbier et du val de Bagnes, nous adaptons portes, cadres et habillages en bois aux ouvertures existantes.</p></details>
+        <details>
+          <summary>Agencement intérieur<span class="toggle" aria-hidden="true"></span></summary>
+          <p>Dans une entrée étroite, on doit pouvoir passer même quand une armoire est ouverte. Nous dessinons les rangements en tenant compte du passage, du sens d’ouverture des portes et de la profondeur des tiroirs. Sous un toit en pente, nous réservons la partie haute à la penderie.</p>
+          <p>Dans ce <a href="#dressing">dressing</a>, neuf tiroirs occupent le bas du mur. Les demi-lunes creusées dans les façades servent de poignées. Une ligne de lumière éclaire les étagères sur toute leur hauteur.</p>
+          <p>Dans le <a href="#sauna">sauna</a>, les lattes de la banquette laissent passer la lumière. Sous l’assise, une niche accueille la réserve de bûches.</p>
+        </details>
+        <details>
+          <summary>Cuisines sur mesure<span class="toggle" aria-hidden="true"></span></summary>
+          <p>Dans une cuisine ouverte, la place de la table compte autant que celle du plan de travail. On doit pouvoir ouvrir un tiroir, sortir un plat du four et passer derrière une chaise même quand tout le monde est à table.</p>
+          <p>Dans cette <a href="#cuisine">cuisine en bois sur mesure</a>, le plan de travail longe les fenêtres. Les rangements les plus hauts se trouvent à gauche du four. Depuis la table, la vue reste dégagée sur les fenêtres et les poutres du chalet.</p>
+        </details>
+        <details>
+          <summary>Mobilier et design<span class="toggle" aria-hidden="true"></span></summary>
+          <p>Comment lire au lit sans éclairer toute la pièce ? Dans cette <a href="#chambre">chambre</a>, un bandeau lumineux se glisse entre la tête de lit et les placards. Pour les lits superposés, nous avons intégré l’échelle à la structure et placé la lumière sous le couchage du haut.</p>
+          <p>Pour le <a href="#salle-de-bains">meuble de salle de bains</a>, nous avons associé deux grands tiroirs à des niches ouvertes. Le veinage horizontal du bois se retrouve sur la porte, juste à côté.</p>
+        </details>
+        <details>
+          <summary>Portes et rénovation<span class="toggle" aria-hidden="true"></span></summary>
+          <p>Quand nous rénovons un chalet à Verbier ou un appartement dans le val de Bagnes, nous adaptons les nouvelles portes aux boiseries et aux sols que vous souhaitez garder. Nous relevons les dimensions de l’ouverture et regardons de quel côté le battant peut s’ouvrir sans gêner le passage.</p>
+          <p>À l’entrée de cette salle d’eau, une <a href="#portes">porte coulissante en bois</a> libère la place devant le lavabo. La poignée se loge dans l’épaisseur de la porte. Depuis le séjour, on distingue surtout les lignes du bois et le cadre qui entoure l’ouverture.</p>
+        </details>
       </div>
     </div>
     <div class="frame panorama reveal"><img class="interior" src="images/agencement-entree-armoires-2200.webp" srcset="images/agencement-entree-armoires-720.webp 720w, images/agencement-entree-armoires-1120.webp 1120w, images/agencement-entree-armoires-1600.webp 1600w, images/agencement-entree-armoires-2200.webp 2200w, images/agencement-entree-armoires-2880.webp 2880w" sizes="(max-width: 849px) 1px, 92vw" alt="Deux armoires sur mesure de chaque côté d’un couloir aux murs blancs et au sol en bois." width="5919" height="3946" loading="lazy" decoding="async"></div>
@@ -277,23 +297,37 @@
   <section id="equipe" class="frame grid section team">
     <h2>L’équipe</h2>
     <div>
-      <p>Nous sommes trois jeunes menuisiers du val de Bagnes. Du premier croquis à la pose, vous travaillez directement avec nous.</p>
-      <ul><li>Théo Carroz</li><li>Stanley Carron</li><li>Gary Masson</li></ul>
+      <p>Nous sommes une équipe de jeunes menuisiers du val de Bagnes. Du premier croquis à la pose, vous travaillez directement avec nous.</p>
+      <ul>
+        <li>Théo Carroz</li>
+        <li>Stanley Carron</li>
+        <li>Gary Masson</li>
+        <li>Kilian Maret</li>
+      </ul>
     </div>
-  </section>
-  <section id="contact" class="white">
-    <div class="frame grid section contact">
-      <h2>Contact</h2>
-      <address>
-        <div><a href="mailto:info@alpinemenuiserie.ch">info@alpinemenuiserie.ch</a><a href="tel:+41794899352">+41 79 489 93 52</a></div>
-        <p>Alpine Menuiserie Sàrl<br>Chemin des Praz 9<br>1947 Versegères</p>
-      </address>
-    </div>
-    <footer class="ribbon"><div class="frame footer">
-  <div><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a></div>
-  <a href="#accueil" class="letter" aria-label="Retour en haut"><img src="assets/monogramme.svg" width="223" height="171" alt=""></a></div>
-</footer>
   </section>
 </main>
+<footer id="contact" class="ribbon" aria-labelledby="titre-contact">
+  <div class="frame grid contact">
+    <h2 id="titre-contact">Contact</h2>
+    <address>
+      <div class="direct">
+        <a href="mailto:info@alpinemenuiserie.ch">info@alpinemenuiserie.ch</a>
+        <a href="tel:+41794899352">+41 79 489 93 52</a>
+      </div>
+      <div>
+        <p>Alpine Menuiserie Sàrl<br>Chemin des Praz 9<br>1947 Versegères</p>
+        <a class="map" href="https://www.google.com/maps/search/?api=1&amp;query=Chemin%20des%20Praz%209%2C%201947%20Verseg%C3%A8res%2C%20Suisse" rel="noreferrer">
+          Voir sur la carte
+          <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20 20 4M4 4h16v16"/></svg>
+        </a>
+      </div>
+    </address>
+  </div>
+  <div class="frame footer">
+    <div><a href="confidentialite/">Confidentialité</a><a href="conditions/">Conditions</a></div>
+    <a href="#accueil" class="letter" aria-label="Retour en haut"><img src="assets/monogramme.svg" width="223" height="171" alt=""></a>
+  </div>
+</footer>
 </body>
 </html>
