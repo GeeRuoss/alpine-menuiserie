@@ -21,13 +21,14 @@
   --margin: clamp(1.1rem, 3.65vw, 5.5rem);
   --space: clamp(5rem, 10vw, 13rem);
   --title: clamp(2.75rem, 4.95vw, 6rem);
+  --body-font: "Helvetica Neue LT Std 53 Extended", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --body: clamp(1rem, 1.19vw, 1.25rem);
   --max-width: 116rem;
   --ease: 230ms ease-out;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
-body { font: 400 var(--body)/1.55 "Helvetica Neue LT Std 53 Extended", "Helvetica Neue", Helvetica, Arial, sans-serif; font-kerning: normal; -webkit-font-smoothing: antialiased }
+body { font: 400 var(--body)/1.55 var(--body-font); font-kerning: normal; -webkit-font-smoothing: antialiased }
 img, svg { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 button, summary { color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; background: none; border: 0 }
@@ -42,11 +43,8 @@ html:not(.pointer) a:not(.signature,.letter,.view):not(.cover__title a):focus-vi
 }
 button:focus-visible, .cover__title a:focus-visible { border-radius: 50% }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
-h1,h2 {
+h1,h2,.directory,#menu nav,.album__header,.team ul,.services summary {
   color: var(--fir); font: 400 var(--title)/1.13 "Alpine Angulaire Texte", sans-serif; text-wrap: balance;
-}
-.directory,#menu nav,.album__header,.team ul,.services summary {
-  color: var(--fir); line-height: 1.2; letter-spacing: -.02em;
 }
 address { font-style: normal }
 .skip { position: fixed; top: -10rem; z-index: 4; padding: .8rem; background: white }
@@ -84,7 +82,7 @@ html:has(dialog[open]) { overflow: hidden }
 #menu::backdrop { background: rgb(1 30 3 / .23) }
 #menu > .frame { flex: 1; display: flex; flex-direction: column }
 #menu .mast { justify-content: flex-end }
-#menu nav { font-size: clamp(1.8rem,min(9.6vw,7.15svh),5.8rem); margin-block: auto; padding-block: 2rem 10svh }
+#menu nav { font-size: clamp(2.1rem,min(11vw,7.5svh),6.2rem); margin-block: auto; padding-block: 2rem 10svh }
 #menu nav a { display: block; width: fit-content; padding-block: .105em; transition: color var(--ease); min-height: 44px }
 #menu nav a:hover, .subpage a:hover { color: var(--muted) }
 .ribbon { background: var(--fir); clip-path: var(--cut); color: var(--paper); padding-top: var(--ribbon) }
@@ -103,7 +101,7 @@ html:has(dialog[open]) { overflow: hidden }
 .work { margin-block: var(--space); scroll-margin-top: 6svh }
 .panorama { display: none }
 .directory {
-  display: flex; align-items: center; font-size: clamp(1rem, 4.5vw, 1.45rem);
+  display: flex; align-items: center; font-size: clamp(1.53rem, 4vw, 2rem);
   --move: scale(1.1);
   --spring: .4s cubic-bezier(.2,.75,.25,1);
 }
@@ -127,12 +125,11 @@ html:has(dialog[open]) { overflow: hidden }
     margin-inline: calc(-1 * var(--margin)); background: var(--paper);
   }
   .directory {
-    gap: 1.4rem; padding: .35rem calc(var(--margin) + .65rem);
+    gap: 1.25rem; padding: .5rem calc(var(--margin) + .65rem);
     overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
     overscroll-behavior-inline: contain;
     mask-image: linear-gradient(to right, transparent, #000 var(--margin), #000 calc(100% - var(--margin)), transparent);
   }
-  .directory span { opacity: .62 }
   .directory a { transition: opacity var(--ease) }
   .directory a.partial:not(:focus-within) { opacity: 0; pointer-events: none }
   .directory::-webkit-scrollbar { display: none }
@@ -177,7 +174,7 @@ html:not(.pointer) .view:focus-visible .more { box-shadow: 0 0 0 3px var(--fir),
 @media (max-width: 599px) {
   .slides { margin-inline: calc(-1 * var(--margin)) }
 }
-.album__header { font-size: clamp(1.25rem, 2.4vw, 2.6rem); padding-block: .5rem }
+.album__header { font-size: clamp(1.7rem, 3vw, 3.2rem); padding-block: .5rem }
 .close { margin-right: -.45rem }
 .slides { display: grid; place-content: stretch; touch-action: pan-y pinch-zoom }
 .slide { position: relative }
@@ -186,7 +183,7 @@ html:not(.pointer) .view:focus-visible .more { box-shadow: 0 0 0 3px var(--fir),
 .controls span { min-width: 3em; text-align: center }
 .services details { border-block-start: 1px solid var(--line) }
 .services details:last-child { border-block-end: 1px solid var(--line) }
-.services summary { font-size: clamp(1.03rem,4.75vw,1.9rem); gap: .25rem; padding-block: .7em; list-style: none }
+.services summary { font-size: clamp(1.35rem,5.5vw,2.15rem); gap: .25rem; padding-block: .7em; list-style: none }
 summary::-webkit-details-marker { display: none }
 .toggle { display: grid; place-items: center; width: clamp(2rem,3vw,3.5rem); flex: none }
 .toggle::before, .toggle::after { content: ""; grid-area: 1 / 1; height: 1.7px; width: 60%; background: currentColor }
@@ -199,9 +196,9 @@ details[open] .toggle::after { display: none }
 .services details a:hover { text-decoration-thickness: 2px }
 .team p { font-size: clamp(1.0625rem,1.55vw,1.75rem); line-height: 1.43; max-width: 40ch; text-wrap: pretty }
 .team ul { list-style: none; display: grid; gap: 1.35rem .85rem; margin-top: 2rem;
-  font-size: clamp(1.14rem,4.9vw,1.95rem); line-height: 1.2;
+  font-size: clamp(1.35rem,5.65vw,2rem); line-height: 1.2;
 }
-.team small { display: block; font-size: clamp(.875rem,1.12vw,1.15rem); letter-spacing: 0; margin-top: .45em; color: #51594d }
+.team small { display: block; font-family: var(--body-font); font-size: clamp(.875rem,1.12vw,1.15rem); letter-spacing: 0; margin-top: .45em; color: #51594d }
 @media (min-width: 360px) {
   .team ul { grid-template-columns: 1fr 1fr }
 }
@@ -216,7 +213,7 @@ details[open] .toggle::after { display: none }
 .contact .map svg { width: .85em }
 @media (min-width: 850px) {
   .team { padding-bottom: clamp(3.25rem,8svh,8rem) }
-  .team ul { font-size: clamp(1.32rem,2.16vw,2.9rem); gap: clamp(1.25rem,3.4svh,2.75rem) .6em; margin-top: clamp(1.5rem,5svh,4rem) }
+  .team ul { font-size: clamp(1.55rem,2.6vw,3.3rem); gap: clamp(1.25rem,3.4svh,2.75rem) .6em; margin-top: clamp(1.5rem,5svh,4rem) }
   .contact { padding-block: clamp(2.25rem,6svh,6rem) clamp(1.75rem,4.5svh,5rem) }
   .contact address { font-size: clamp(.93rem,1.11vw,1.24rem) }
   #contact .footer { padding-block: clamp(1rem,2.65svh,2.75rem) }
@@ -234,7 +231,7 @@ details[open] .toggle::after { display: none }
 .subpage main a { text-decoration: underline; text-underline-offset: .15em; overflow-wrap: anywhere }
 .subpage section { margin-bottom: 2.5em; max-width: 55ch }
 @media (min-width: 850px) {
-  #menu nav { font-size: min(clamp(2.4rem,4.1vw,6rem),max(2.5rem,8.5svh)) }
+  #menu nav { font-size: min(clamp(2.6rem,4.55vw,6.4rem),max(2.5rem,8.5svh)) }
 }
 @media (min-width: 600px) and (max-width: 849px) {
   .cover__detail, .project:nth-child(even) { width: 78%; margin-left: auto }
@@ -252,10 +249,10 @@ details[open] .toggle::after { display: none }
   .sidebar { position: sticky; top: max(2.5rem,12svh); align-self: start }
   .directory {
     display: grid; justify-items: start; margin-top: clamp(2.2rem,6svh,5.5rem);
-    font-size: clamp(1.52rem,min(2.46vw,4.55svh),3.25rem);
+    font-size: clamp(1.75rem,min(2.95vw,5svh),3.8rem);
     --move: translateX(.42em) scale(1.14);
   }
-  .directory a { padding-block: .28em }
+  .directory a { padding-block: .21em }
   .directory span { transform-origin: left center }
   .directory span::after {
     content: ""; width: 1.01em; height: .8em; background: url("monogramme.svg") center / contain no-repeat;
@@ -265,7 +262,7 @@ details[open] .toggle::after { display: none }
   .directory [data-preview] span::after { opacity: 1; transform: none }
   .project:nth-child(3n+2) { width: 77%; justify-self: end }
   .project:nth-child(3n) { width: 91% }
-  .services summary { font-size: clamp(1.4rem,2.35vw,3.1rem) }
+  .services summary { font-size: clamp(1.75rem,2.85vw,3.75rem) }
   .panorama { display: block; padding-bottom: var(--space) }
   .interior { aspect-ratio: auto }
   .subpage h1 { font-size: clamp(2rem,3.35vw,4.3rem) }
