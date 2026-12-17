@@ -1,5 +1,5 @@
 @font-face {
-  font-family: Alpine;
+  font-family: "Alpine Angulaire";
   src: url("alpine-angulaire.woff2") format("woff2");
   font-display: swap;
 }
@@ -14,13 +14,13 @@
   --margin: clamp(1.1rem, 3.65vw, 5.5rem);
   --space: clamp(5rem, 10vw, 13rem);
   --title: clamp(2.65rem, 4.7vw, 5.9rem);
-  --body: clamp(1.0625rem, 1.35vw, 1.4rem);
+  --body: clamp(1.0625rem, 1.35vw, 1.35rem);
   --max-width: 116rem;
   --ease: 230ms ease-out;
 }
 * { box-sizing: border-box; margin: 0; padding: 0 }
 html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; -webkit-text-size-adjust: 100% }
-body { font: var(--body)/1.52 "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: -.02em; -webkit-font-smoothing: antialiased }
+body { font: var(--body)/1.55 "Alpine Angulaire", sans-serif; font-kerning: normal; -webkit-font-smoothing: antialiased }
 img, svg { display: block; max-width: 100%; height: auto }
 a { color: inherit; text-decoration: none }
 button, summary { color: inherit; cursor: pointer; font: inherit; letter-spacing: inherit; background: none; border: 0 }
@@ -36,7 +36,7 @@ html:not(.pointer) a:not(.signature,.letter,.view):not(.cover__title a):focus-vi
 button:focus-visible, .cover__title a:focus-visible { border-radius: 50% }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 h1,h2,.directory,#menu nav,.album__header,.team ul,.services summary {
-  color: var(--fir); font: 400 var(--title)/1.13 Alpine, "Helvetica Neue", Helvetica, sans-serif; letter-spacing: 0; text-wrap: balance;
+  color: var(--fir); font-size: var(--title); line-height: 1.13; font-weight: 400; text-wrap: balance;
 }
 address { font-style: normal }
 .skip { position: fixed; top: -10rem; z-index: 4; padding: .8rem; background: white }
@@ -82,7 +82,7 @@ html:has(dialog[open]) { overflow: hidden }
 .ribbon .letter { width: clamp(3.6rem,5.6vw,6.5rem); flex: none; filter: brightness(0) invert(.97) }
 .ribbon a { display: flex; align-items: center; min-height: 44px }
 .ribbon a:hover { text-decoration: underline; text-underline-offset: .15em }
-#menu .ribbon { flex: none; --ribbon: clamp(.5rem,1vw,1rem); font-size: clamp(1rem,4.4vw,1.25rem) }
+#menu .ribbon { flex: none; --ribbon: clamp(.5rem,1vw,1rem); font-size: clamp(.9375rem,4vw,1.25rem) }
 #menu .letter { width: clamp(3.2rem,5vw,5.4rem) }
 .cover__portrait { display: none }
 .cover__image,.cover__detail,.cover__portrait,.interior { width: 100%; object-fit: contain; object-position: center }
@@ -182,32 +182,39 @@ summary::-webkit-details-marker { display: none }
 .toggle::after { transform: rotate(90deg) }
 details[open] .toggle::after { display: none }
 .services summary { scroll-margin-top: 2rem }
-.services details p { max-width: 51ch; margin-bottom: 1em; text-wrap: pretty }
+.services details p { max-width: 49ch; margin-bottom: 1em; text-wrap: pretty }
 .services details p:last-child { margin-bottom: 2em }
 .services details a { color: var(--fir); text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px }
 .services details a:hover { text-decoration-thickness: 2px }
-.team p { font-size: clamp(1.25rem,2vw,2.35rem); line-height: 1.35; max-width: 35ch; text-wrap: pretty }
-.team ul { list-style: none; font-size: clamp(1.85rem,2.9vw,3.8rem); line-height: 1.28; margin-top: 1.6em }
+.team p { font-size: clamp(1.15rem,1.67vw,1.9rem); line-height: 1.43; max-width: 40ch; text-wrap: pretty }
+.team ul { list-style: none; display: grid; gap: 1.35rem .85rem; margin-top: 2rem;
+  font-size: clamp(1.35rem,5.65vw,2rem); line-height: 1.2;
+}
+.team small { display: block; font-size: clamp(1rem,1.32vw,1.4rem); margin-top: .35em; color: #51594d }
+@media (min-width: 360px) {
+  .team ul { grid-template-columns: 1fr 1fr }
+}
 #contact { --ribbon: clamp(.9rem,2vw,2.8rem) }
 #contact .footer { border-top: 1px solid rgb(245 244 239 / .3) }
 .contact { padding-block: clamp(3rem,6.5vw,8rem) clamp(2.25rem,5vw,7rem) }
 .contact h2 { color: inherit }
 .contact address { display: grid; gap: 1.6rem }
-.contact .direct { font-size: clamp(1.42rem,6.7vw,2.25rem); letter-spacing: -.04em; line-height: 1.3 }
+.contact .direct { font-size: clamp(1.22rem,5.9vw,2.15rem); line-height: 1.3 }
 .contact a { width: fit-content; max-width: 100%; overflow-wrap: anywhere }
 .contact .map { gap: .55em; margin-top: .25em }
 .contact .map svg { width: .85em }
 @media (min-width: 850px) {
-  .team { padding-bottom: clamp(3.75rem,11svh,10rem) }
-  .team ul { display: grid; grid-template-columns: 1fr 1fr; gap: .2em .6em; margin-top: clamp(1.5rem,4svh,4rem) }
-  .contact { padding-block: clamp(2.5rem,8svh,7rem) clamp(1.75rem,6svh,6rem) }
+  .team { padding-bottom: clamp(3.25rem,8svh,8rem) }
+  .team ul { font-size: clamp(1.55rem,2.6vw,3.3rem); gap: clamp(1.25rem,3.4svh,2.75rem) .6em; margin-top: clamp(1.5rem,5svh,4rem) }
+  .contact { padding-block: clamp(2.25rem,6svh,6rem) clamp(1.75rem,4.5svh,5rem) }
+  .contact address { font-size: clamp(1rem,1.22vw,1.35rem) }
   #contact .footer { padding-block: clamp(1rem,2.65svh,2.75rem) }
 }
 @media (min-width: 600px) {
   .contact address { grid-template-columns: 1fr auto; gap: 1rem }
-  .contact .direct { font-size: clamp(1.5rem,3.1vw,3.6rem) }
+  .contact .direct { font-size: clamp(1.25rem,2.6vw,3.2rem) }
 }
-.footer > div { display: flex; flex-wrap: wrap; gap: 0 clamp(1rem,3vw,2.5rem); font-size: 1rem }
+.footer > div { display: flex; flex-wrap: wrap; gap: 0 clamp(.8rem,3vw,2.5rem); font-size: clamp(.9375rem,1.16vw,1.15rem) }
 .subpage .footer { padding-block: 1.6rem 2.5rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem }
 .subpage .footer a { display: flex; align-items: center; min-height: 44px }
 .subpage main { padding-top: clamp(3rem,7vw,9rem) }
