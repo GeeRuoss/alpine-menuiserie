@@ -1,4 +1,6 @@
 :root {
+  --paper: #f5f4ef;
+  --line: #d5d7ca;
   --fir: #011e03;
   --ink: #191c18;
   --muted: #666960;
@@ -7,3 +9,5 @@
 .team small { color: #51594d }
 .directory span::after { background-image: url("monogramme.svg") }
 .star::before { background-image: url("etoile.svg") }
+.ribbon .letter, .star::before { filter: brightness(0) invert(.97) }
+#contact .footer { border-color: rgb(245 244 239 / .3) }

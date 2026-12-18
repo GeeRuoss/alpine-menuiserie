@@ -11,11 +11,11 @@
   font-display: swap;
 }
 :root {
-  --paper: #f5f4ef;
+  --paper: #e5e5e1;
   --fir: #01051c;
   --ink: #191b23;
   --muted: #626673;
-  --line: #d5d7ca;
+  --line: var(--paper);
   --ribbon: clamp(7px, 1.1vw, 22px);
   --cut: polygon(0 var(--ribbon), 23% 0, 61% var(--ribbon), 89% calc(.42 * var(--ribbon)), 100% var(--ribbon), 100% 100%, 0 100%);
   --margin: clamp(1.1rem, 3.65vw, 5.5rem);
@@ -87,7 +87,7 @@ html:has(dialog[open]) { overflow: hidden }
 #menu nav a:hover, .subpage a:hover { color: var(--muted) }
 .ribbon { background: var(--fir); clip-path: var(--cut); color: var(--paper); padding-top: var(--ribbon) }
 .ribbon .frame:not(.contact) { padding-block: clamp(1.1rem,2.3vw,2.8rem) max(clamp(1.4rem,2.3vw,2.8rem),env(safe-area-inset-bottom)); gap: 1rem }
-.ribbon .letter { width: clamp(3.6rem,5.6vw,6.5rem); flex: none; filter: brightness(0) invert(.97) }
+.ribbon .letter { width: clamp(3.6rem,5.6vw,6.5rem); flex: none }
 .ribbon a { display: flex; align-items: center; min-height: 44px }
 .ribbon a:hover { text-decoration: underline; text-underline-offset: .15em }
 #menu .ribbon { flex: none; --ribbon: clamp(.5rem,1vw,1rem); font-size: clamp(.8125rem,3.65vw,1.1rem) }
@@ -157,8 +157,8 @@ html:has(dialog[open]) { overflow: hidden }
   border-radius: 50%; background: var(--fir);
 }
 .star::before {
-  content: ""; width: 57%; height: 57%; background: url("etoile.svg?v=10") center / contain no-repeat;
-  filter: brightness(0) invert(.97); transition: none;
+  content: ""; width: 57%; height: 57%; background: url("etoile.svg?v=11") center / contain no-repeat;
+  transition: none;
 }
 .view:focus-visible { outline-color: transparent }
 html:not(.pointer) .view:focus-visible .more { box-shadow: 0 0 0 3px var(--fir),0 0 0 5px var(--paper) }
@@ -208,7 +208,7 @@ details[open] .toggle::after { display: none }
   .team ul { grid-template-columns: 1fr 1fr }
 }
 #contact { --ribbon: clamp(.9rem,2vw,2.8rem) }
-#contact .footer { border-top: 1px solid rgb(245 244 239 / .3) }
+#contact .footer { border-top: 1px solid rgb(229 229 225 / .3) }
 .contact { padding-block: clamp(3rem,6.5vw,8rem) clamp(2.25rem,5vw,7rem) }
 .contact h2 { color: inherit }
 .contact address { display: grid; gap: 1.6rem }
