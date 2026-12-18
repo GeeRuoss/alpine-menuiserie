@@ -1,0 +1,9 @@
+:root {
+  --fir: #01051c;
+  --ink: #191b23;
+  --muted: #626673;
+}
+#menu::backdrop { background: rgb(1 5 28 / .23) }
+.team small { color: #505668 }
+.directory span::after { background-image: url("monogramme.svg") }
+.star::before { background-image: url("etoile.svg") }

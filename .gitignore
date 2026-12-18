@@ -13,3 +13,9 @@
 !images/
 !images/*.webp
 !images/*.jpg
+!bleu/
+!bleu/assets/
+!bleu/assets/*.svg
+!bleu/assets/apple-touch-icon.png
+!bleu/assets/bleu.css
+!bleu/alpine-verbier-bleu.jpg
