@@ -96,7 +96,7 @@ html:has(dialog[open]) { overflow: hidden }
 .cover__image,.cover__detail,.cover__portrait,.interior { width: 100%; object-fit: contain; object-position: center }
 .cover__title { padding-block: clamp(1.5rem,4.3svh,3.25rem); gap: .6rem }
 .cover h1 { font-size: clamp(1.57rem,7.1vw,3.45rem) }
-.cover__title a { display: grid; place-items: center end; width: 44px; height: 44px; color: var(--fir) }
+.cover__title a { flex-shrink: 0; display: grid; place-items: center end; width: 44px; height: 44px; color: var(--fir) }
 .cover__title svg { width: clamp(1.85rem, 3.1vw, 4rem) }
 .work { margin-block: var(--space); scroll-margin-top: 6svh }
 .panorama { display: none }
