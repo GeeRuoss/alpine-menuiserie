@@ -12,9 +12,9 @@
 }
 :root {
   --paper: #f5f4ef;
-  --fir: #011e03;
-  --ink: #191c18;
-  --muted: #666960;
+  --fir: #01051c;
+  --ink: #191b23;
+  --muted: #626673;
   --line: #d5d7ca;
   --ribbon: clamp(7px, 1.1vw, 22px);
   --cut: polygon(0 var(--ribbon), 23% 0, 61% var(--ribbon), 89% calc(.42 * var(--ribbon)), 100% var(--ribbon), 100% 100%, 0 100%);
@@ -79,7 +79,7 @@ html:has(dialog[open]) { overflow: hidden }
   width: min(100%,max(32rem,44vw)); height: 100dvh;
 }
 #menu[open] { display: flex; flex-direction: column }
-#menu::backdrop { background: rgb(1 30 3 / .23) }
+#menu::backdrop { background: rgb(1 5 28 / .23) }
 #menu > .frame { flex: 1; display: flex; flex-direction: column }
 #menu .mast { justify-content: flex-end }
 #menu nav { font-size: clamp(2.1rem,min(11vw,7.5svh),6.2rem); margin-block: auto; padding-block: 2rem 10svh }
@@ -157,7 +157,7 @@ html:has(dialog[open]) { overflow: hidden }
   border-radius: 50%; background: var(--fir);
 }
 .star::before {
-  content: ""; width: 57%; height: 57%; background: url("etoile.svg") center / contain no-repeat;
+  content: ""; width: 57%; height: 57%; background: url("etoile.svg?v=10") center / contain no-repeat;
   filter: brightness(0) invert(.97); transition: none;
 }
 .view:focus-visible { outline-color: transparent }
@@ -203,7 +203,7 @@ details[open] .toggle::after { display: none }
 .team ul { list-style: none; display: grid; gap: 1.35rem .85rem; margin-top: 2rem;
   font-size: clamp(1.35rem,5.65vw,2rem); line-height: 1.2;
 }
-.team small { display: block; font-family: var(--body-font); font-size: clamp(.875rem,1.12vw,1.15rem); letter-spacing: 0; margin-top: .45em; color: #51594d }
+.team small { display: block; font-family: var(--body-font); font-size: clamp(.875rem,1.12vw,1.15rem); letter-spacing: 0; margin-top: .45em; color: #505668 }
 @media (min-width: 360px) {
   .team ul { grid-template-columns: 1fr 1fr }
 }
@@ -260,7 +260,7 @@ details[open] .toggle::after { display: none }
   .directory a { padding-block: .21em }
   .directory span { transform-origin: left center }
   .directory span::after {
-    content: ""; width: 1.01em; height: .8em; background: url("monogramme.svg") center / contain no-repeat;
+    content: ""; width: 1.01em; height: .8em; background: url("monogramme.svg?v=10") center / contain no-repeat;
     opacity: 0; transform: translateX(-.35em); transition: opacity var(--ease), transform var(--spring);
   }
   .directory:not(:has([data-preview])) [aria-current] span::after,
